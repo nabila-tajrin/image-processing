@@ -1,13 +1,13 @@
 """
 ip_3 / Exp-3 — Histogram equalization on grayscale images.
 
-Sample images are stored as base64 sidecars and written to data/ on first run.
+Place sample images in data/ (bird-dark.jpeg, bird-img.jpeg, dollar.jpg)
+or pass paths with --image.
 """
 
 from __future__ import annotations
 
 import argparse
-import base64
 from pathlib import Path
 
 import cv2
@@ -16,25 +16,35 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parent
 
-B64_SAMPLES = {
-    "bird-dark.jpeg": ROOT / "_img_bird_dark.b64.txt",
-    "bird-img.jpeg": ROOT / "_img_bird_img.b64.txt",
-    "dollar.jpg": ROOT / "_img_dollar.b64.txt",
-}
+DEFAULT_SAMPLES = [
+    "bird-dark.jpeg",
+    "bird-img.jpeg",
+    "dollar.jpg",
+]
 
 
-def ensure_sample_data(data_dir: Path) -> list[Path]:
+def resolve_default_images(data_dir: Path) -> list[Path]:
     data_dir.mkdir(parents=True, exist_ok=True)
-    paths: list[Path] = []
-    for name, b64_path in B64_SAMPLES.items():
+    found: list[Path] = []
+    missing: list[str] = []
+    for name in DEFAULT_SAMPLES:
         path = data_dir / name
-        if not path.exists():
-            if not b64_path.exists():
-                raise FileNotFoundError(f"Missing sample payload: {b64_path}")
-            path.write_bytes(base64.b64decode(b64_path.read_text().strip()))
-            print(f"Wrote sample image {path}")
-        paths.append(path)
-    return paths
+        if path.exists():
+            found.append(path)
+        else:
+            missing.append(name)
+    if missing:
+        print(
+            "Missing sample image(s) in data/: "
+            + ", ".join(missing)
+            + "\nCopy bird-dark.jpeg, bird-img.jpeg, dollar.jpg into data/ "
+            "or pass --image <path>."
+        )
+    if not found and missing:
+        raise SystemExit(
+            "No sample images found. Add files under data/ or use --image."
+        )
+    return found
 
 
 def load_gray(path: Path) -> np.ndarray:
@@ -88,10 +98,12 @@ def main() -> None:
     parser.add_argument("--output_dir", type=str, default="outputs")
     args = parser.parse_args()
 
-    samples = ensure_sample_data(ROOT / "data")
-    paths = [Path(p) for p in args.images] if args.images else samples
-    root_out = Path(args.output_dir)
+    if args.images:
+        paths = [Path(p) for p in args.images]
+    else:
+        paths = resolve_default_images(ROOT / "data")
 
+    root_out = Path(args.output_dir)
     for path in paths:
         img = load_gray(path)
         print(f"Loaded {path}  shape={img.shape}")

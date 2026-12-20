@@ -4,24 +4,15 @@ Improve contrast on dark / bright / low-contrast grayscale images using **histog
 
 From assignment notebook **ip_3** (Histogram Equalization).
 
-## What it does
+## Sample images
 
-1. Load a grayscale image  
-2. Plot the image and its histogram  
-3. Equalize with `cv2.equalizeHist`  
-4. Plot equalized image + histogram side by side  
+Use the lab photos in `data/`:
 
-## Sample images (included)
+- `bird-dark.jpeg`
+- `bird-img.jpeg`
+- `dollar.jpg`
 
-On first run the script writes these into `data/`:
-
-| File | Description |
-|------|-------------|
-| `bird-dark.jpeg` | Darker bird on a rock / reflection |
-| `bird-img.jpeg` | Seagull in flight |
-| `dollar.jpg` | US dollar note (fine texture) |
-
-These are the lab sample photos (`bird-dark`, `bird-img`, `dollar`) shipped as compressed payloads and extracted automatically.
+See [`data/README.md`](data/README.md) for copy instructions.
 
 ## Run
 
@@ -29,11 +20,11 @@ These are the lab sample photos (`bird-dark`, `bird-img`, `dollar`) shipped as c
 cd 03-histogram-equalization
 pip install -r requirements.txt
 
-# all three sample images
+# after placing images in data/
 python histogram_equalization.py
 
-# one image
-python histogram_equalization.py --image data/bird-dark.jpeg
+# or pass paths directly
+python histogram_equalization.py --image data/bird-dark.jpeg --image data/dollar.jpg
 ```
 
-Outputs under `outputs/<image_stem>/` (panel + original/equalized PNGs).
+Outputs under `outputs/<image_stem>/`.
