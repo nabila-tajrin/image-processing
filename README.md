@@ -11,6 +11,7 @@ Lab experiments for **Image Processing** (PGD AIML).
 | [`03-histogram-equalization/`](03-histogram-equalization/) | Histogram & equalization (Exp 3) |
 | [`04-image-compression-dct/`](04-image-compression-dct/) | DCT transform & block compression (Exp 8) |
 | [`05-bit-plane-slicing/`](05-bit-plane-slicing/) | Gray-level & bit-plane slicing (Exp 4) |
+| [`06-smoothing-filters/`](06-smoothing-filters/) | Mean & median spatial filters (Exp 5) |
 
 Also at repo root (reference): edge-detection notebook, histogram notebook, DCT Colab notebook + PDF.
 
