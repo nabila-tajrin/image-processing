@@ -1,18 +1,17 @@
 # Image Processing
 
-Labs and experiments on sampling, digital signals, and image processing.
+Lab experiments for **Image Processing** (PGD AIML).
 
-**Author:** [Nabila Tajrin](https://github.com/nabila-tajrin)
-
-## Structure
+## Experiments
 
 | Folder | Topic |
 |--------|--------|
-| [`01-sampling-nyquist/`](01-sampling-nyquist/) | Continuous signal sampling below / at / above Nyquist rate (IP1) |
-| [`02-image-enhancement/`](02-image-enhancement/) | Negative, brightness, threshold, gamma, log transforms (IP2) |
-| [`03-histogram-equalization/`](03-histogram-equalization/) | Histogram equalization for contrast (IP3) |
+| [`01-sampling-nyquist/`](01-sampling-nyquist/) | Sampling theory & Nyquist rate |
+| [`02-image-enhancement/`](02-image-enhancement/) | Negative, brightness, gamma, log transforms |
+| [`03-histogram-equalization/`](03-histogram-equalization/) | Histogram equalization |
+| [`04-image-compression-dct/`](04-image-compression-dct/) | DCT transform & block compression (Exp 8) |
 
-Also at repo root (other lab notebooks / PDFs as uploaded).
+Also at repo root (reference): edge-detection notebook, histogram notebook, DCT Colab notebook + PDF.
 
 ## License
 
