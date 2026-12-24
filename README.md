@@ -13,8 +13,9 @@ Lab experiments for **Image Processing** (PGD AIML).
 | [`05-bit-plane-slicing/`](05-bit-plane-slicing/) | Gray-level & bit-plane slicing (Exp 4) |
 | [`06-smoothing-filters/`](06-smoothing-filters/) | Mean & median spatial filters (Exp 5) |
 | [`07-high-pass-high-boost/`](07-high-pass-high-boost/) | Laplacian high-pass & high-boost (Exp 6) |
+| [`08-edge-detection/`](08-edge-detection/) | Sobel, Prewitt, Roberts (Exp 7) |
 
-Also at repo root (reference): edge-detection notebook, histogram notebook, DCT Colab notebook + PDF.
+Also at repo root (reference): older notebooks + PDF.
 
 ## License
 
